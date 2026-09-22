@@ -39,3 +39,5 @@ alias fg = job unfreeze
 # } else {
 # 	exit
 # }
+
+$env.DFT_PARSE_ERROR_LIMIT = 1000
