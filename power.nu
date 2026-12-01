@@ -11,6 +11,6 @@ export def "profile get" []: nothing -> string {
 }
 
 export def "profile set" [profile: string@"profile list"]: nothing -> nothing {
-	send org.freedesktop.DBus.Properties.Set string:org.freedesktop.UPower.PowerProfiles string:ActiveProfile $"variant:string:($profile)"
+	send org.freedesktop.DBus.Properties.Set string:org.freedesktop.UPower.PowerProfiles string:ActiveProfile $"variant:string:($profile)" o> (null-device)
 	null
 }
