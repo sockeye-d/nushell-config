@@ -12,6 +12,7 @@ use plasma.nu *
 use mkcd.nu
 use update.nu
 use opam-env.nu
+use power.nu
 source local.nu
 
 $env.config.show_banner = false
@@ -41,3 +42,11 @@ alias fg = job unfreeze
 # }
 
 $env.DFT_PARSE_ERROR_LIMIT = 1000
+
+if $nu.is-login {
+	open /etc/locale.conf
+	| from csv --noheaders -s '='
+	| each { { ($in.column0): ($in.column1) } }
+	| into record
+	| load-env
+}

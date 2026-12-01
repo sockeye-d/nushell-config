@@ -1,3 +1,5 @@
+use std *
+
 def git_prompt_block [value: int, icon: string, color: string, value_color: string = ''] {
     if $value > 0 {
         $" ($color)($icon)($value_color)($value)"
@@ -6,7 +8,7 @@ def git_prompt_block [value: int, icon: string, color: string, value_color: stri
     }
 }
 
-def prompt [] {
+export def "prompt left" [] {
     let dir = match (do -i { $env.PWD | path relative-to $nu.home-dir }) {
         null => $env.PWD
         '' => '~'
@@ -88,7 +90,7 @@ def battery-string []: nothing -> string {
     $"(if $discharging { '' } else { $charging_icon } )($battery_color)($battery_icon) (ansi default)($battery_charge)%"
 }
 
-def "prompt right" [] {
+export def "prompt right" [] {
     let battery = battery-string
 
     let time_segment = [
@@ -103,7 +105,7 @@ def "prompt right" [] {
 }
 
 export-env {
-    $env.PROMPT_COMMAND = { prompt }
+    $env.PROMPT_COMMAND = { prompt left }
 
     $env.PROMPT_COMMAND_RIGHT = { prompt right }
 
